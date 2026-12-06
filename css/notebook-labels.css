@@ -1,0 +1,38 @@
+/* notebook-labels.css — page styles for notebook-labels.html; palette and panels from style.css / admin-users.css.
+   The label itself is styled by LABEL_CSS in js/notebook-labels-render.js (shared with the print window). */
+.staff-link.is-hidden, .admin-badge.is-hidden { display: none; }
+.admin-badge { font-size: .8rem; color: var(--gold-soft); background: rgba(255,255,255,.08); padding: 6px 10px; border-radius: 999px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.pool-title { font-family: var(--font-serif); font-size: .95rem; margin: 16px 0 6px; color: var(--ink); }
+.ok { color: #2f6b3a; font-weight: 600; } .warn { color: #b36b00; font-weight: 600; } .err { color: var(--maroon); font-weight: 600; }
+.plan-msg { margin: 10px 0 0; font-size: .88rem; }
+.plan-msg:empty { display: none; }
+
+textarea, input[type="number"] {
+  width: 100%; border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px;
+  font: inherit; font-size: .92rem; background: #fff; color: var(--text);
+}
+textarea:focus, input[type="number"]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.imp-inline input[type="number"] { width: 90px; }
+label.chk { display: flex; gap: 8px; align-items: center; text-transform: none; letter-spacing: 0; font-size: .88rem; color: var(--text); margin: 12px 0; }
+
+.nb-match { display: block; width: 100%; text-align: left; }
+.nb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 14px; margin: 12px 0; }
+.nb-checks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0; }
+
+tr.is-unselected { opacity: .45; }
+.nb-thumb { display: block; object-fit: cover; object-position: top; border-radius: 4px; border: 1px solid var(--line); }
+.cand-remove { border: none; background: none; color: var(--maroon); font-size: 1.1rem; cursor: pointer; line-height: 1; }
+.cand-remove:hover { color: var(--ink); }
+
+/* preview */
+.nb-preview-wrap { overflow: auto; background: #e9e6dc; padding: 14px; border-radius: 8px; max-height: 80vh; }
+.nb-preview .nb-page { margin: 0 auto 16px; box-shadow: var(--shadow-md); }
+.nb-preview .nb-label { outline: 1px dotted #ccc; }
+.nb-slot {
+  position: absolute; box-sizing: border-box; border: 1px dashed #bbb; display: flex; align-items: center; justify-content: center;
+  font-size: 9pt; color: #777; cursor: pointer;
+}
+.nb-slot:hover { border-color: var(--gold); background: rgba(184, 134, 62, .08); }
+.nb-slot.is-used { border-color: #888; background: repeating-linear-gradient(45deg, #f1f1f1, #f1f1f1 6px, #ddd 6px, #ddd 12px); }

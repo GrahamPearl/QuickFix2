@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hillcrest High School — Notebook IDs</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin-users.css" />
+  <link rel="stylesheet" href="css/admin-import.css" />
+  <link rel="stylesheet" href="css/notebook-labels.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="crest" aria-hidden="true">HHS</div>
+      <div>
+        <h1 class="site-title">Notebook IDs</h1>
+        <p class="site-subtitle">A4 LABEL SHEETS · PHOTO · BARCODE</p>
+      </div>
+      <div class="header-spacer"></div>
+      <span id="userBadge" class="admin-badge is-hidden"></span>
+      <a href="index.html" class="staff-link">&larr; Dashboard</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="gate" class="loading-state"><span class="spinner" aria-hidden="true"></span><span>Checking your access…</span></div>
+
+    <div id="app" class="is-hidden">
+
+      <section class="panel">
+        <h2 class="panel-title">1. Choose learners</h2>
+        <label for="stuSearch">One learner</label>
+        <input type="text" id="stuSearch" placeholder="Name or admin number…" autocomplete="off" />
+        <div id="stuMatches"></div>
+        <div class="imp-row">
+          <select id="gradeSel"></select>
+          <select id="classSel"><option value="">Whole grade</option></select>
+          <button type="button" id="addClassBtn" class="btn">Add class</button>
+        </div>
+        <label for="bulkIn">Or paste admin numbers (commas, spaces or new lines)</label>
+        <textarea id="bulkIn" rows="2" placeholder="15332, 14944, 15216…"></textarea>
+        <div class="imp-row"><button type="button" id="bulkAddBtn" class="btn">Add pasted numbers</button></div>
+        <p id="addMsg" class="plan-msg"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-row">
+          <h2 class="panel-title">2. Learners to print <span id="selCount" class="empty-hint"></span></h2>
+          <div class="btn-row">
+            <button type="button" id="selAllBtn" class="btn btn-ghost">Tick all</button>
+            <button type="button" id="selNoneBtn" class="btn btn-ghost">Untick all</button>
+            <button type="button" id="clearBtn" class="btn btn-ghost">Remove all</button>
+          </div>
+        </div>
+        <div class="imp-row">
+          <label class="imp-inline">Order
+            <select id="sortSel"><option value="class">Class, then surname</option><option value="name">Surname</option><option value="added">Order added</option></select>
+          </label>
+          <label class="imp-inline">Labels per learner <input type="number" id="copies" class="cfg" min="1" max="12" /></label>
+        </div>
+        <div class="table-wrap imp-scroll">
+          <table>
+            <thead><tr><th style="width:40px"></th><th style="width:44px"></th><th>Name</th><th>Class</th><th>Admin No</th><th style="width:40px"></th></tr></thead>
+            <tbody id="selBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-row">
+          <h2 class="panel-title">3. Sheet layout (A4)</h2>
+          <button type="button" id="resetCfgBtn" class="btn btn-ghost">Reset settings</button>
+        </div>
+        <div class="nb-grid">
+          <label>Columns <select id="cols" class="cfg"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <label>Rows <select id="rows" class="cfg"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+          <label>Top margin (mm) <input type="number" id="mTop" class="cfg" min="0" max="60" step="0.5" /></label>
+          <label>Bottom margin (mm) <input type="number" id="mBottom" class="cfg" min="0" max="60" step="0.5" /></label>
+          <label>Left margin (mm) <input type="number" id="mLeft" class="cfg" min="0" max="60" step="0.5" /></label>
+          <label>Right margin (mm) <input type="number" id="mRight" class="cfg" min="0" max="60" step="0.5" /></label>
+          <label>Gap across (mm) <input type="number" id="gapX" class="cfg" min="0" max="30" step="0.5" /></label>
+          <label>Gap down (mm) <input type="number" id="gapY" class="cfg" min="0" max="30" step="0.5" /></label>
+          <label>Shift right (mm) <input type="number" id="offX" class="cfg" min="-10" max="10" step="0.1" /></label>
+          <label>Shift down (mm) <input type="number" id="offY" class="cfg" min="-10" max="10" step="0.1" /></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="guides" class="cfg" /> Draw a dashed outline round each label (for plain paper; leave off for pre-cut label sheets)</label>
+        <p id="layoutInfo" class="empty-hint"></p>
+        <p class="empty-hint">Measure your label sheet and match the margins and gaps. Use the shift boxes to correct a printer that prints slightly off. On a part-used sheet, click the labels that are already gone in the preview below.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">4. Label contents</h2>
+        <div class="nb-checks">
+          <label class="imp-inline"><input type="checkbox" id="f_name" class="cfg"> Full name</label>
+          <label class="imp-inline"><input type="checkbox" id="f_photo" class="cfg"> Photo</label>
+          <label class="imp-inline"><input type="checkbox" id="f_class" class="cfg"> Registration class</label>
+          <label class="imp-inline"><input type="checkbox" id="f_admin" class="cfg"> Admin number</label>
+          <label class="imp-inline"><input type="checkbox" id="f_gender" class="cfg"> Gender</label>
+          <label class="imp-inline"><input type="checkbox" id="f_barcode" class="cfg"> Barcode of admin number</label>
+        </div>
+        <h3 class="pool-title">More student fields</h3>
+        <p class="empty-hint">Every other field held on the learner can be added as an extra line. New fields appear here automatically.</p>
+        <div id="xBox" class="nb-checks"></div>
+        <div class="nb-grid">
+          <label>Name style
+            <select id="nameFmt" class="cfg"><option value="first-last">Anna Smith</option><option value="first-SURNAME">Anna SMITH</option><option value="surname-first">SMITH, Anna</option></select></label>
+          <label>Gender shown as
+            <select id="genderFmt" class="cfg"><option value="full">Full word</option><option value="letter">Letter (M / F)</option></select></label>
+          <label>Photo shape
+            <select id="photoShape" class="cfg"><option value="portrait">Portrait</option><option value="square">Square</option><option value="round">Round</option></select></label>
+          <label>Photo height (% of label) <input type="number" id="photoPct" class="cfg" min="10" max="70" /></label>
+          <label>Text size (pt) <input type="number" id="fontPt" class="cfg" min="6" max="20" step="0.5" /></label>
+          <label>Barcode height (mm) <input type="number" id="barH" class="cfg" min="4" max="25" step="0.5" /></label>
+          <label>Barcode width (% of label) <input type="number" id="barW" class="cfg" min="40" max="100" /></label>
+          <label>Heading (optional) <input type="text" id="headerText" class="cfg" maxlength="60" placeholder="e.g. Hillcrest High School" autocomplete="off" /></label>
+          <label>Extra line (optional) <input type="text" id="customLine" class="cfg" maxlength="80" placeholder="e.g. Mathematics" autocomplete="off" /></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-row">
+          <h2 class="panel-title">5. Preview &amp; print</h2>
+          <div class="btn-row">
+            <label class="imp-inline">Zoom
+              <select id="zoomSel"><option value="40">40%</option><option value="60" selected>60%</option><option value="80">80%</option><option value="100">100%</option></select></label>
+            <button type="button" id="resetUsedBtn" class="btn btn-ghost">Clear used labels</button>
+            <button type="button" id="printBtn" class="btn btn-primary" disabled>Print labels</button>
+          </div>
+        </div>
+        <p id="sheetInfo" class="empty-hint"></p>
+        <p id="printMsg" class="plan-msg"></p>
+        <div class="nb-preview-wrap"><div id="preview" class="nb-preview"></div></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/notebook-labels.js"></script>
+</body>
+</html>
